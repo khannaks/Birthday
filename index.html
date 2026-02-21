@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Birthday is Almost Here! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #93c5fd;
+    --deep: #2563eb;
+    --gold: #bfdbfe;
+    --cream: #f0f8ff;
+    --dark: #060d1f;
+  }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Animated background */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(ellipse at 20% 30%, #0a1a4a 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, #0d1f5e 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 50%, #060d1f 0%, #020810 100%);
+  }
+
+  /* Floating petals */
+  .petals {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -60px;
+    font-size: 1.4rem;
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+    10%  { opacity: 0.8; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+
+  /* Content */
+  .container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  .eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--rose);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--cream) 30%, var(--gold) 70%, var(--rose) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--rose);
+    margin-bottom: 3rem;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+
+  /* Countdown */
+  .countdown-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 1s ease 0.8s both;
+    flex-wrap: wrap;
+  }
+  .count-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(244,167,185,0.2);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    min-width: 120px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .count-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(244,167,185,0.08), transparent);
+    pointer-events: none;
+  }
+  .count-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .count-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  /* Message box */
+  .message-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(244,167,185,0.15);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: left;
+    position: relative;
+    backdrop-filter: blur(10px);
+    animation: fadeUp 1s ease 1s both;
+    margin-bottom: 2.5rem;
+  }
+  .message-box::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: rgba(244,167,185,0.1);
+    position: absolute;
+    top: -1rem;
+    left: 1rem;
+    line-height: 1;
+  }
+  .message-text {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: rgba(255,248,240,0.85);
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+  .message-sign {
+    margin-top: 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--rose);
+    font-size: 1.1rem;
+    text-align: right;
+  }
+
+  /* Decorative line */
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    margin: 0 auto 2.5rem;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  /* Sparkle row */
+  .sparkles {
+    font-size: 1.5rem;
+    letter-spacing: 0.5rem;
+    animation: fadeUp 1s ease 1.2s both;
+    opacity: 0.8;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Glow pulse on number */
+  .count-number {
+    animation: glow 2.5s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px rgba(147,197,253,0.3); }
+    to   { text-shadow: 0 0 30px rgba(147,197,253,0.8), 0 0 60px rgba(147,197,253,0.3); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- Floating petals -->
+<div class="petals" id="petals"></div>
+
+<div class="container">
+  <p class="eyebrow">✦ A Special Countdown ✦</p>
+  <h1>3 Days<br>to Go!</h1>
+  <p class="subtitle">Your birthday is almost here…</p>
+  <div class="divider"></div>
+
+  <!-- Live Countdown -->
+  <div class="countdown-wrap">
+    <div class="count-box">
+      <span class="count-number" id="days">3</span>
+      <span class="count-label">Days</span>
+    </div>
+    <div class="count-box">
+      <span class="count-number" id="hours">00</span>
+      <span class="count-label">Hours</span>
+    </div>
+    <div class="count-box">
+      <span class="count-number" id="mins">00</span>
+      <span class="count-label">Minutes</span>
+    </div>
+    <div class="count-box">
+      <span class="count-number" id="secs">00</span>
+      <span class="count-label">Seconds</span>
+    </div>
+  </div>
+
+  <!-- Message -->
+  <div class="message-box">
+    <p class="message-text" id="message-text">
+      3 days to go… ✨ Nothing fancy, just a little reminder.<br><br>
+      You're important, you're smart, and you truly matter.<br><br>
+      Glad to have you as my friend.
+    </p>
+    <p class="message-sign" id="message-sign">— Akshay</p>
+  </div>
+
+  <div class="sparkles">🌸 🎂 ✨ 🎉 🌸</div>
+</div>
+
+<script>
+  // ── Petals ──────────────────────────────────────────────
+  const emojis = ['🌸','🌺','✨','🎀','💫','🌷'];
+  const petalWrap = document.getElementById('petals');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    petalWrap.appendChild(p);
+  }
+
+  // ── Countdown ────────────────────────────────────────────
+  // Set your friend's birthday here: YYYY, MM-1 (0-indexed), DD
+  // Default = 3 days from now
+  const now = new Date();
+  const bday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3);
+  bday.setHours(0, 0, 0, 0);
+
+  function tick() {
+    const diff = bday - new Date();
+    if (diff <= 0) {
+      document.getElementById('days').textContent = '🎂';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('mins').textContent = '00';
+      document.getElementById('secs').textContent = '00';
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent  = String(d).padStart(2,'0');
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('mins').textContent  = String(m).padStart(2,'0');
+    document.getElementById('secs').textContent  = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
